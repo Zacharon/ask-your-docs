@@ -66,7 +66,7 @@ Real failures from this run, in order.
 
 - The negative control for the not-found gate passed with the gate deleted, so it tested nothing. It now also asserts that refusals happen with the gate in place.
 - A refused score could print as equal to its threshold ("0.622 is below the threshold 0.622"), because of rounding. Displayed scores now round down, so q11 and similar rows changed in the report.
-- An LLM answer kept made-up citations in its text after dropping them from the citation list. They are now removed from both, with a test.
+- An LLM answer kept made-up citations in its text after dropping them from the citation list. They are now removed from both, with a test. The orchestrating agent's first version of this fix wrote a control character into the answer in place of the punctuation, and its test did not notice. A second review round caught that. The test now compares the whole cleaned text.
 - The "verbatim" brief contained mojibake where the dash should be. Fixed.
 - Noted as known limits, not changed: the expected-fact check is a loose substring, and one eval question and one calibration question share a target section.
 

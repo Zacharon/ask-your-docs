@@ -142,6 +142,7 @@ def test_a_citation_outside_the_context_is_removed_from_the_text_too(engine, mon
     monkeypatch.setenv("LLM_MODEL", "stub-model")
     monkeypatch.setattr("urllib.request.urlopen", lambda *args, **kwargs: Response(body))
     generated = generate_answer("How long?", [chunk])
+    assert generated.text == f"Five days [{chunk.citation}] or so."
     assert "made/up.md" not in generated.text
     assert f"[{chunk.citation}]" in generated.text
     assert generated.citations == [chunk.citation]

@@ -74,5 +74,5 @@ def generate_answer(question: str, context: list[Chunk], timeout: float = 120.0)
     note = f"Removed citations outside the retrieved context: {', '.join(invalid)}" if invalid else ""
     if invalid:
         text = CITATION.sub(lambda m: m.group(0) if m.group(1) in allowed else "", text)
-        text = re.sub(r"[ 	]+([.,;:!?])", r"", re.sub(r"[ 	]{2,}", " ", text)).strip()
+        text = re.sub(r"[ \t]+([.,;:!?])", r"\1", re.sub(r"[ 	]{2,}", " ", text)).strip()
     return Generated(text=text, citations=valid, model=model, note=note)
