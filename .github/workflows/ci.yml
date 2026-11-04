@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: .model_cache
+          key: onnx-models-${{ hashFiles('ask_your_docs/config.py') }}
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Tests (no model download)
+        run: python -m pytest
+      - name: Demo (real models, downloaded on first run)
+        run: python demo.py
