@@ -70,7 +70,7 @@ Each README claim and how it was checked. Commands run from the repo root.
 |---|---|---|
 | Result table, interval, rerank comparison, answer and refusal counts | `python -m ask_your_docs eval` | Writes `reports/eval_report.{json,md}`. README block compared by `tests/test_eval.py::test_readme_numbers_match_the_committed_report`. |
 | Threshold value | `python -m ask_your_docs calibrate` | Writes `reports/calibration.json`. Compared with `config.py` by `test_threshold_constant_matches_the_committed_calibration`. |
-| First-run numbers (0.651, 10 of 10, 9 of 15) | `git checkout 88a2216` then `python -m ask_your_docs eval` | Archived in `reports/first_run_eval_report.md`. Numbers read from that file; the re-run at that commit was not repeated. |
+| First-run numbers (0.651, 10 of 10, 9 of 15) | `git checkout 88a2216` then `python -m ask_your_docs eval` | Archived in `reports/first_run_eval_report.md`. Re-run at that commit in a fresh clone: same numbers, and `git status` stayed clean. |
 | 20 documents, section count | `python -m ask_your_docs build --json` | Also `test_corpus_has_twenty_labelled_documents_and_unique_citations`. |
 | Questions are paraphrases | `python -m pytest tests/test_corpus.py` | `test_questions_are_paraphrased_no_four_word_run_copied_from_the_source`. |
 | Answers are copied sentences with real citations | `python -m pytest tests/test_answer.py` | Uses fake models. The demo checks citations with the real ones. |
@@ -83,7 +83,14 @@ Each README claim and how it was checked. Commands run from the repo root.
 
 Numbers quoted from the exploration in sections 2 and 4 (0.875, the 0.649 to 0.653 gap, combined signals, extraction settings) came from throwaway scripts that are not in the repo. They do not appear in the README.
 
-{{FRESH_CLONE}}
+**Fresh-clone check, on Windows 10 at commit 982de4d.** Cloned to a new temp folder, made a new venv, ran `pip install -r requirements.txt`, `python demo.py`, then installed `requirements-dev.txt` and ran `python -m pytest`.
+
+| Python | Install | Demo | Tests | `git status` after demo |
+|---|---|---|---|---|
+| 3.11.15 | ok | exit 0, models downloaded | 69 passed | clean |
+| 3.13.15 | ok | exit 0, models downloaded | 69 passed | clean |
+
+A clean `git status` means the committed reports and query log came out byte for byte the same. The only commit after that check changes this file. Ubuntu has not been run: CI is the first place it would be.
 
 ## 6. Out of scope
 
