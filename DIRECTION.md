@@ -89,7 +89,7 @@ Each README claim and how it was checked. Commands run from the repo root.
 | Real models load and run | `python demo.py` | Ran here with both models. See fresh-clone results below. |
 | LLM adapter with stub server | `python -m pytest tests/test_llm.py` | Passes. |
 | LLM adapter live | `LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=gemma2:2b python -m ask_your_docs ask "How many paid sick days do I get?" --llm` | Run by hand on one 1.6 GB local model. Returned `10 [handbook/time-off.md#sick-days]`, and `35 days [policies/data-retention.md#backups]` for the snapshot question. See section 4 item 12. Not an evaluation. |
-| CI | none | NOT VERIFIED. Configured, but the repo has not been pushed. |
+| CI | GitHub Actions run 41886602444 | GitHub Actions first passed on 2026-11-04 at commit 847ccbf, on Python 3.11 and 3.13 on ubuntu-latest. |
 
 Numbers quoted from the exploration in sections 2 and 4 (0.875, the 0.649 to 0.653 gap, combined signals, extraction settings) came from throwaway scripts that are not in the repo. They do not appear in the README.
 
@@ -100,7 +100,7 @@ Numbers quoted from the exploration in sections 2 and 4 (0.875, the 0.649 to 0.6
 | 3.11.15 | ok | exit 0, models downloaded | 69 passed | clean |
 | 3.13.15 | ok | exit 0, models downloaded | 69 passed | clean |
 
-A clean `git status` means the committed reports and query log came out byte for byte the same. The only commit after that check changes this file. Ubuntu has not been run: CI is the first place it would be.
+A clean `git status` means the committed reports and query log came out byte for byte the same. The only commit after that check changes this file. At that point Ubuntu had not been run. See the Linux check below and the CI row above.
 
 **Linux check, 2026-11-04.** The orchestrating agent ran a clean clone on Ubuntu under WSL with Python 3.12.3: 69 tests passed. The demo was not run there, so the real-model numbers have only been produced on Windows. This is not GitHub Actions, and the CI matrix versions (3.11, 3.13) have not run on Linux.
 

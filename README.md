@@ -103,7 +103,7 @@ The LLM is skipped when the not-found rule fires. An answer with no citation to 
 - One eval question and one calibration question target the same section (`runbooks/on-call.md#compensation`). The question texts differ, so the two sets are separate questions but not separate sections.
 - `logs/queries.jsonl` holds the demo's questions with a fixed clock. It is not real usage.
 - The unit tests use test-only fake models (`tests/fakes.py`) so that they need no download. Those fakes are not importable from the application, and the report writers refuse to run with them. Real-model behaviour is exercised only by `demo.py`.
-- CI is configured but has not run, because the repo has not been pushed.
+- GitHub Actions first passed on 2026-11-04 at commit 847ccbf, on Python 3.11 and 3.13 on ubuntu-latest. That run downloads the real models and runs the demo, but it does not check that the Linux reports match the committed ones byte for byte.
 
 ## Tests
 
