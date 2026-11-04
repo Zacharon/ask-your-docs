@@ -1,4 +1,4 @@
-﻿# DIRECTION
+# DIRECTION
 
 The record of how this repository was directed and built.
 
@@ -91,6 +91,8 @@ Numbers quoted from the exploration in sections 2 and 4 (0.875, the 0.649 to 0.6
 | 3.13.15 | ok | exit 0, models downloaded | 69 passed | clean |
 
 A clean `git status` means the committed reports and query log came out byte for byte the same. The only commit after that check changes this file. Ubuntu has not been run: CI is the first place it would be.
+
+**Linux check, 2026-11-04.** The orchestrating agent ran a clean clone on Ubuntu under WSL with Python 3.12.3: 69 tests passed. The demo was not run there, so the real-model numbers have only been produced on Windows. This is not GitHub Actions, and the CI matrix versions (3.11, 3.13) have not run on Linux.
 
 ## 6. Out of scope
 

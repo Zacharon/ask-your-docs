@@ -1,4 +1,4 @@
-﻿# ask-your-docs
+# ask-your-docs
 
 Ask your docs, show your sources.
 
