@@ -99,6 +99,8 @@ The LLM is skipped when the not-found rule fires. An answer with no citation to 
 - See the results above: many answerable questions are refused, and some near-miss questions get an answer drawn from a nearby section. A citation shows where a sentence came from, not that it answers the question.
 - Citations can point at sections that are real but off-target. The report counts them.
 - The threshold is specific to this embedder and corpus, and was set on few questions.
+- The "expected fact" check is a substring of the whole answer, and several of the strings also occur in other sections. It can pass on the wrong sentence.
+- One eval question and one calibration question target the same section (`runbooks/on-call.md#compensation`). The question texts differ, so the two sets are separate questions but not separate sections.
 - `logs/queries.jsonl` holds the demo's questions with a fixed clock. It is not real usage.
 - The unit tests use test-only fake models (`tests/fakes.py`) so that they need no download. Those fakes are not importable from the application, and the report writers refuse to run with them. Real-model behaviour is exercised only by `demo.py`.
 - CI is configured but has not run, because the repo has not been pushed.
@@ -114,7 +116,7 @@ Negative controls, which show the checks can fail:
 
 - Deliberately shuffled retrieval makes the eval score fall.
 - The report has a random-order row, which shows the chance level.
-- Removing the not-found threshold makes refusals drop to zero.
+- With the not-found threshold in place some out-of-corpus questions are refused; with it removed, none are.
 - A made-up citation fails the citation check and makes the demo exit non-zero.
 
 ## What I would do next

@@ -6,7 +6,7 @@ The record of how this repository was directed and built.
 
 The owner's spec, verbatim:
 
-> rag â€” "Ask your docs, show your sources."
+> rag — "Ask your docs, show your sources."
 > Retrieval over a synthetic Markdown corpus (~20 docs you generate: fictional company handbook, runbooks, policies). Hybrid search (BM25 + embeddings), reranking, answers that cite file + section. Must run locally with one command. Include a 15-question eval set with expected sources and a script that reports retrieval hit-rate.
 
 ## 2. Decisions
@@ -61,6 +61,16 @@ Real failures from this run, in order.
 12. **One live LLM call failed and the error was lost.** The first `ask --llm` against local Ollama exited 1. The command had discarded stderr, so the cause is unknown. Three later calls worked. Another process may have been using the same Ollama server at the time, but that is a guess.
 
 13. **Fictional names too close to real ones.** The payment runbook first named its processors after words used by real companies. Spotted on review and renamed. The eval numbers did not change.
+
+**Independent review, 2026-11-04.** A different vendor's model (Grok 4.7) reviewed this repo, read-only, and returned CHANGES. It is a model review, not an owner review. Findings, each checked against the code and fixed by the orchestrating agent:
+
+- The negative control for the not-found gate passed with the gate deleted, so it tested nothing. It now also asserts that refusals happen with the gate in place.
+- A refused score could print as equal to its threshold ("0.622 is below the threshold 0.622"), because of rounding. Displayed scores now round down, so q11 and similar rows changed in the report.
+- An LLM answer kept made-up citations in its text after dropping them from the citation list. They are now removed from both, with a test.
+- The "verbatim" brief contained mojibake where the dash should be. Fixed.
+- Noted as known limits, not changed: the expected-fact check is a loose substring, and one eval question and one calibration question share a target section.
+
+The reviewer also tested whether hybrid scoring below embeddings alone was a bug. It reproduced the BM25 ranks and traced the fusion, and found this is how reciprocal rank fusion behaves here: a document ranked first by embeddings and absent from BM25's list scores below anything on both lists.
 
 ## 5. Verification
 

@@ -105,6 +105,8 @@ def test_report_includes_the_control_row_below_real_modes(engine):
 
 def test_negative_control_removing_the_gate_makes_refusals_vanish(engine):
     """With the threshold removed, out-of-corpus questions get answered, and the report shows it."""
+    gated = eval_module.evaluate(engine, questions()[:2], outside(), threshold=config.NOT_FOUND_THRESHOLD)
+    assert gated["answers"]["out_of_corpus_refused"] > 0
     report = eval_module.evaluate(engine, questions()[:2], outside(), threshold=-1.0)
     assert report["answers"]["out_of_corpus_refused"] == 0
 

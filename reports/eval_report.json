@@ -75,7 +75,7 @@
         "hybrid+rerank": 1
       },
       "status": "answered",
-      "confidence": 0.805,
+      "confidence": 0.804,
       "cited_expected": true,
       "has_fact": true
     },
@@ -201,7 +201,7 @@
         "hybrid+rerank": null
       },
       "status": "not_found",
-      "confidence": 0.61,
+      "confidence": 0.609,
       "cited_expected": false,
       "has_fact": false
     },
@@ -219,7 +219,7 @@
         "hybrid+rerank": 1
       },
       "status": "answered",
-      "confidence": 0.733,
+      "confidence": 0.732,
       "cited_expected": true,
       "has_fact": true
     },
@@ -255,7 +255,7 @@
         "hybrid+rerank": 1
       },
       "status": "not_found",
-      "confidence": 0.622,
+      "confidence": 0.621,
       "cited_expected": false,
       "has_fact": false
     },
@@ -291,7 +291,7 @@
         "hybrid+rerank": 1
       },
       "status": "answered",
-      "confidence": 0.72,
+      "confidence": 0.719,
       "cited_expected": true,
       "has_fact": true
     },
@@ -309,7 +309,7 @@
         "hybrid+rerank": 1
       },
       "status": "not_found",
-      "confidence": 0.62,
+      "confidence": 0.619,
       "cited_expected": false,
       "has_fact": false
     },
@@ -327,7 +327,7 @@
         "hybrid+rerank": 2
       },
       "status": "answered",
-      "confidence": 0.691,
+      "confidence": 0.69,
       "cited_expected": false,
       "has_fact": false
     }
@@ -338,7 +338,7 @@
       "question": "What is the capital of Australia?",
       "near_miss": false,
       "status": "not_found",
-      "confidence": 0.457,
+      "confidence": 0.456,
       "closest": "handbook/travel.md#daily-meal-allowance"
     },
     {
@@ -346,7 +346,7 @@
       "question": "How do I bake sourdough bread at home?",
       "near_miss": false,
       "status": "not_found",
-      "confidence": 0.498,
+      "confidence": 0.497,
       "closest": "handbook/onboarding.md#first-day"
     },
     {
@@ -354,7 +354,7 @@
       "question": "Who won the football world cup in 2014?",
       "near_miss": false,
       "status": "not_found",
-      "confidence": 0.454,
+      "confidence": 0.453,
       "closest": "handbook/code-of-conduct.md#consequences"
     },
     {
@@ -362,7 +362,7 @@
       "question": "What is the boiling point of ethanol?",
       "near_miss": false,
       "status": "not_found",
-      "confidence": 0.474,
+      "confidence": 0.473,
       "closest": "handbook/code-of-conduct.md#consequences"
     },
     {
@@ -386,7 +386,7 @@
       "question": "How many weeks of unpaid sabbatical can long-serving staff take?",
       "near_miss": true,
       "status": "answered",
-      "confidence": 0.65,
+      "confidence": 0.649,
       "closest": "handbook/time-off.md#sick-days"
     },
     {
@@ -402,7 +402,7 @@
       "question": "Which Kubernetes namespace does the checkout service run in?",
       "near_miss": true,
       "status": "answered",
-      "confidence": 0.625,
+      "confidence": 0.624,
       "closest": "runbooks/payment-gateway-outage.md#queued-orders"
     },
     {

@@ -8,6 +8,7 @@ import random
 from typing import Sequence
 
 from . import config
+from .answer import shown_confidence
 from .engine import Engine
 from .errors import AskYourDocsError
 from .retrieval import MODES
@@ -123,7 +124,7 @@ def evaluate(engine: Engine, questions: Sequence[dict], out_of_corpus: Sequence[
                 "expected": q["expected"],
                 "ranks": {mode: ranks[mode][i] for mode in MODES},
                 "status": a.status,
-                "confidence": round(a.confidence, 3),
+                "confidence": shown_confidence(a.confidence),
                 "cited_expected": any(c in q["expected"] for c in a.citations),
                 "has_fact": q["answer_contains"].lower() in a.text.lower(),
             }
@@ -164,7 +165,7 @@ def evaluate(engine: Engine, questions: Sequence[dict], out_of_corpus: Sequence[
                 "question": o["question"],
                 "near_miss": o["near_miss"],
                 "status": a.status,
-                "confidence": round(a.confidence, 3),
+                "confidence": shown_confidence(a.confidence),
                 "closest": a.retrieved[0]["citation"] if a.retrieved else None,
             }
             for o, a in zip(out_of_corpus, outside)

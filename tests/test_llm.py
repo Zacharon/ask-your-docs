@@ -121,3 +121,28 @@ def test_unreachable_endpoint_is_a_readable_failure(monkeypatch, engine):
     monkeypatch.setenv("LLM_MODEL", "m")
     with pytest.raises(AskYourDocsError, match="could not reach"):
         generate_answer("q", engine.chunks[:1], timeout=2)
+
+
+def test_a_citation_outside_the_context_is_removed_from_the_text_too(engine, monkeypatch):
+    import io
+    import json as json_module
+
+    chunk = engine.chunks[0]
+    reply = f"Five days [{chunk.citation}] or so [made/up.md#x]."
+    body = json_module.dumps({"choices": [{"message": {"content": reply}}]}).encode("utf-8")
+
+    class Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setenv("LLM_BASE_URL", "http://stub.invalid")
+    monkeypatch.setenv("LLM_MODEL", "stub-model")
+    monkeypatch.setattr("urllib.request.urlopen", lambda *args, **kwargs: Response(body))
+    generated = generate_answer("How long?", [chunk])
+    assert "made/up.md" not in generated.text
+    assert f"[{chunk.citation}]" in generated.text
+    assert generated.citations == [chunk.citation]
+    assert "made/up.md#x" in generated.note

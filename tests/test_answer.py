@@ -79,3 +79,11 @@ def test_every_answer_on_the_eval_set_cites_only_real_sections(engine):
 def test_empty_question_is_rejected(engine, question):
     with pytest.raises(AskYourDocsError, match="empty"):
         engine.ask(question)
+
+
+def test_a_refused_score_is_never_printed_as_equal_to_the_threshold():
+    from ask_your_docs.answer import shown_confidence
+
+    assert shown_confidence(0.6216) == 0.621
+    assert shown_confidence(0.622) <= 0.622
+    assert shown_confidence(0.6229) == 0.622

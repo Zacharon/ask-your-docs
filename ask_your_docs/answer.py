@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -51,13 +52,19 @@ class Answer:
             "status": self.status,
             "answer": self.text,
             "citations": self.citations,
-            "confidence": round(self.confidence, 3),
+            "confidence": shown_confidence(self.confidence),
             "threshold": self.threshold,
             "generator": self.generator,
             "sentences": self.sentences,
             "retrieved": self.retrieved,
             "note": self.note,
         }
+
+
+def shown_confidence(value: float) -> float:
+    """Three decimals, rounded down. Plain rounding could print a refused score as equal
+    to a threshold it fell below, such as 0.6216 as 0.622."""
+    return math.floor(value * 1000) / 1000
 
 
 def extract(question: str, ranked: list[Chunk], reranker: Reranker) -> list[dict]:
