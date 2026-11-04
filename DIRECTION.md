@@ -60,6 +60,8 @@ Real failures from this run, in order.
 11. **Two tests were wrong.** With 256 hash buckets, `test_unrelated_question_is_refused_at_the_gate` failed because the fake embedder had hash collisions, so buckets went up to 4096. The negative control also asserted that the fake embedder beats random order, and it failed at 0.04 against 0.043, as a bag-of-words fake has no skill on paraphrases. That assertion was removed; the control checks BM25, where the eval can detect the break.
 12. **One live LLM call failed and the error was lost.** The first `ask --llm` against local Ollama exited 1. The command had discarded stderr, so the cause is unknown. Three later calls worked. Another process may have been using the same Ollama server at the time, but that is a guess.
 
+13. **Fictional names too close to real ones.** The payment runbook first named its processors after words used by real companies. Spotted on review and renamed. The eval numbers did not change.
+
 ## 5. Verification
 
 Each README claim and how it was checked. Commands run from the repo root.

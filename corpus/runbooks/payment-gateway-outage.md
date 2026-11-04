@@ -1,7 +1,7 @@
 <!-- SYNTHETIC DOCUMENT: Mossgrove Lantern Works is a fictional company. -->
 # Runbook: Payment Gateway Outage
 
-Use this runbook when the primary card processor is failing. Mossgrove uses Northwind Pay as primary and Bluefin Clearing as standby; both names are fictional.
+Use this runbook when the primary card processor is failing. Mossgrove uses Tarnfield Pay as primary and Copperleaf Clearing as standby; both names are fictional.
 
 ## Detection
 
@@ -9,7 +9,7 @@ The `payments-auth-failure` alert fires when more than 10 percent of authorizati
 
 ## Switch to the Standby Processor
 
-Set the routing flag with `lanternctl payments route bluefin`. Cutover takes effect for new checkouts within 1 minute. Only the on-call engineer or the incident commander may flip this flag.
+Set the routing flag with `lanternctl payments route copperleaf`. Cutover takes effect for new checkouts within 1 minute. Only the on-call engineer or the incident commander may flip this flag.
 
 ## Queued Orders
 

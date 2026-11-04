@@ -49,10 +49,10 @@ Models: `BAAI/bge-small-en-v1.5` and `Xenova/ms-marco-MiniLM-L-6-v2`.
 | o01 | What is the capital of Australia? | no | not_found | 0.457 | handbook/travel.md#daily-meal-allowance |
 | o02 | How do I bake sourdough bread at home? | no | not_found | 0.498 | handbook/onboarding.md#first-day |
 | o03 | Who won the football world cup in 2014? | no | not_found | 0.454 | handbook/code-of-conduct.md#consequences |
-| o04 | What is the boiling point of ethanol? | no | not_found | 0.463 | handbook/code-of-conduct.md#consequences |
+| o04 | What is the boiling point of ethanol? | no | not_found | 0.474 | handbook/code-of-conduct.md#consequences |
 | o05 | Write me a Python function that reverses a linked list. | no | not_found | 0.525 | runbooks/deploy-rollback.md#database-migrations |
 | o06 | Does the medical plan pay for braces and other dental work? | yes | not_found | 0.62 | handbook/benefits.md#health-plan |
 | o07 | How many weeks of unpaid sabbatical can long-serving staff take? | yes | answered | 0.65 | handbook/time-off.md#sick-days |
 | o08 | What is the company's stock option vesting schedule? | yes | not_found | 0.602 | policies/vendor-procurement.md#security-review |
-| o09 | Which Kubernetes namespace does the checkout service run in? | yes | answered | 0.635 | runbooks/payment-gateway-outage.md#queued-orders |
+| o09 | Which Kubernetes namespace does the checkout service run in? | yes | answered | 0.625 | runbooks/payment-gateway-outage.md#queued-orders |
 | o10 | What wattage is the bulb in the flagship lantern? | yes | answered | 0.635 | policies/returns-and-warranty.md#warranty-coverage |

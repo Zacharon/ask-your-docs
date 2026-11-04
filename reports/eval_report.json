@@ -362,7 +362,7 @@
       "question": "What is the boiling point of ethanol?",
       "near_miss": false,
       "status": "not_found",
-      "confidence": 0.463,
+      "confidence": 0.474,
       "closest": "handbook/code-of-conduct.md#consequences"
     },
     {
@@ -402,7 +402,7 @@
       "question": "Which Kubernetes namespace does the checkout service run in?",
       "near_miss": true,
       "status": "answered",
-      "confidence": 0.635,
+      "confidence": 0.625,
       "closest": "runbooks/payment-gateway-outage.md#queued-orders"
     },
     {
