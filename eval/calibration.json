@@ -1,0 +1,23 @@
+{
+  "_comment": "SYNTHETIC. Used only to choose the not-found threshold. Kept apart from questions.json and abstain_test.json so those remain held out.",
+  "in_corpus": [
+    "Roughly how many days can I be off sick before someone wants a note from a doctor?",
+    "When does a new starter get to work partly from home?",
+    "What share of my health premium does the employer cover?",
+    "How far ahead does a flagged certificate first warn us it is about to run out?",
+    "Do I need three price offers for a twenty thousand dollar supplier deal?",
+    "How often must we tell people what is going on while the shop is completely down?",
+    "How long do we hold on to nightly snapshots of the database?",
+    "What is the price for fixing an old lantern that is no longer under guarantee?"
+  ],
+  "out_of_corpus": [
+    "What is the tallest mountain in South America?",
+    "How do I change a flat tyre on a bicycle?",
+    "Translate good morning into Portuguese.",
+    "What year did the Berlin Wall come down?",
+    "Is there a free lunch or canteen at the head office?",
+    "How much life insurance does the company provide?",
+    "What programming language is the store checkout written in?",
+    "How big is the battery in the camping lantern, in milliamp hours?"
+  ]
+}

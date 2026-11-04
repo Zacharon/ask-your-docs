@@ -1,0 +1,110 @@
+{
+  "_comment": "SYNTHETIC. Written by the same AI agent as the corpus, before any retrieval code existed. 'expected' lists acceptable file#section sources. 'answer_contains' is a fact the extracted answer must include. 'hard' marks questions written to be hard: no shared keywords, a misleading distractor section, or an indirect phrasing.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How long do I have to send a lantern back if I change my mind?",
+      "expected": ["policies/returns-and-warranty.md#return-window"],
+      "answer_contains": "45 days",
+      "hard": false
+    },
+    {
+      "id": "q02",
+      "question": "What happens to holiday days I did not manage to take before New Year?",
+      "expected": ["handbook/time-off.md#carryover"],
+      "answer_contains": "March 31",
+      "hard": false
+    },
+    {
+      "id": "q03",
+      "question": "My work computer got pinched on the train. Who do I tell, and how fast?",
+      "expected": ["handbook/remote-work.md#company-equipment"],
+      "answer_contains": "within 1 hour",
+      "hard": true
+    },
+    {
+      "id": "q04",
+      "question": "Can I spend the night in a pricier place than usual on a work trip, and how much is too much?",
+      "expected": ["handbook/travel.md#hotels"],
+      "answer_contains": "180 dollars",
+      "hard": false
+    },
+    {
+      "id": "q05",
+      "question": "What is the most a line manager can sign off on my reimbursement by themselves?",
+      "expected": ["policies/expenses.md#approval-limits"],
+      "answer_contains": "1,000 dollars",
+      "hard": false
+    },
+    {
+      "id": "q06",
+      "question": "The main orders server died. How far behind can a standby copy be before I need someone's permission to make it the new main one?",
+      "expected": ["runbooks/database-failover.md#check-replica-lag"],
+      "answer_contains": "60 seconds",
+      "hard": false
+    },
+    {
+      "id": "q07",
+      "question": "How much extra do I get for carrying the pager for a week?",
+      "expected": ["runbooks/on-call.md#compensation"],
+      "answer_contains": "300 dollars",
+      "hard": false
+    },
+    {
+      "id": "q08",
+      "question": "Sales shot up after the latest release and then people started failing to buy things. At what point do we just go back to the old version?",
+      "expected": ["runbooks/deploy-rollback.md#when-to-roll-back"],
+      "answer_contains": "2 percent",
+      "hard": true
+    },
+    {
+      "id": "q09",
+      "question": "A customer wants everything you hold about them wiped. What is our deadline?",
+      "expected": ["policies/data-retention.md#customer-deletion-requests"],
+      "answer_contains": "30 days",
+      "hard": false
+    },
+    {
+      "id": "q10",
+      "question": "The handhelds on the warehouse floor have been dead for half an hour. How do pickers keep working?",
+      "expected": ["runbooks/warehouse-scanner-outage.md#paper-pick-lists"],
+      "answer_contains": "paper pick lists",
+      "hard": false
+    },
+    {
+      "id": "q11",
+      "question": "A supplier offered me a bottle of wine worth about eighty bucks. Am I allowed to keep it?",
+      "expected": ["handbook/code-of-conduct.md#gifts-and-hospitality"],
+      "answer_contains": "50 dollars",
+      "hard": false
+    },
+    {
+      "id": "q12",
+      "question": "Is it fine to drop a client's details into ChatGPT to help me write a reply?",
+      "expected": ["policies/acceptable-use.md#ai-assistants"],
+      "answer_contains": "public chatbot",
+      "hard": true
+    },
+    {
+      "id": "q13",
+      "question": "Neither card company is taking payments right now. Can shoppers still place orders, and for how long?",
+      "expected": ["runbooks/payment-gateway-outage.md#queued-orders"],
+      "answer_contains": "4 hours",
+      "hard": true
+    },
+    {
+      "id": "q14",
+      "question": "Which month is my only shot at moving up a level this year?",
+      "expected": ["handbook/performance-reviews.md#promotions"],
+      "answer_contains": "October",
+      "hard": true
+    },
+    {
+      "id": "q15",
+      "question": "We think someone got hold of the secret behind our HTTPS setup. How quickly must it be replaced?",
+      "expected": ["runbooks/tls-certificate-rotation.md#emergency-revocation"],
+      "answer_contains": "within 1 hour",
+      "hard": true
+    }
+  ]
+}

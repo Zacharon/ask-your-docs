@@ -1,0 +1,15 @@
+{
+  "_comment": "SYNTHETIC. Held-out out-of-corpus questions. The docs do not answer any of these. Never used to pick the threshold. 'near_miss' marks questions on a topic the docs touch without containing the answer.",
+  "questions": [
+    {"id": "o01", "question": "What is the capital of Australia?", "near_miss": false},
+    {"id": "o02", "question": "How do I bake sourdough bread at home?", "near_miss": false},
+    {"id": "o03", "question": "Who won the football world cup in 2014?", "near_miss": false},
+    {"id": "o04", "question": "What is the boiling point of ethanol?", "near_miss": false},
+    {"id": "o05", "question": "Write me a Python function that reverses a linked list.", "near_miss": false},
+    {"id": "o06", "question": "Does the medical plan pay for braces and other dental work?", "near_miss": true},
+    {"id": "o07", "question": "How many weeks of unpaid sabbatical can long-serving staff take?", "near_miss": true},
+    {"id": "o08", "question": "What is the company's stock option vesting schedule?", "near_miss": true},
+    {"id": "o09", "question": "Which Kubernetes namespace does the checkout service run in?", "near_miss": true},
+    {"id": "o10", "question": "What wattage is the bulb in the flagship lantern?", "near_miss": true}
+  ]
+}

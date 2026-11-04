@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Downloaded ONNX models and stored vectors. Rebuilt by `python demo.py`.
+.model_cache/
+.index/
