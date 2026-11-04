@@ -99,7 +99,6 @@ def test_demo_flags_a_fabricated_citation_and_exits_non_zero(engine, monkeypatch
     """Negative control for the demo's own check: a broken answer must fail the demo."""
     monkeypatch.setattr(config, "LOGS_DIR", tmp_path)
     monkeypatch.setattr(demo, "make_engine", lambda: engine)
-    monkeypatch.setattr(demo.eval_module, "run_eval", lambda e: demo.eval_module.evaluate(e, [], [], 0.0))
     real_ask_many = engine.ask_many
 
     def corrupt(questions, **kwargs):
@@ -109,10 +108,6 @@ def test_demo_flags_a_fabricated_citation_and_exits_non_zero(engine, monkeypatch
 
     monkeypatch.setattr(engine, "ask_many", corrupt)
     monkeypatch.setattr(demo.eval_module, "render_summary", lambda report: "summary")
-    monkeypatch.setattr(
-        demo.eval_module,
-        "run_eval",
-        lambda e: {"stub": True},
-    )
+    monkeypatch.setattr(demo.eval_module, "run_eval", lambda e: {"stub": True})
     assert demo.main([]) == 1
     assert "FAILED" in capsys.readouterr().out

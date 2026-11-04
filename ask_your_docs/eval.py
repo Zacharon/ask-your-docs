@@ -146,6 +146,10 @@ def evaluate(engine: Engine, questions: Sequence[dict], out_of_corpus: Sequence[
             "in_corpus_answered": sum(1 for a in answers if a.status == "answered"),
             "answers_with_expected_fact": sum(1 for p in per_question if p["status"] == "answered" and p["has_fact"]),
             "answers_citing_expected_source": sum(1 for p in per_question if p["cited_expected"]),
+            "citations_total": sum(len(a.citations) for a in answers),
+            "citations_to_other_sections": sum(
+                1 for q, a in zip(questions, answers) for c in a.citations if c not in q["expected"]
+            ),
             "out_of_corpus": len(out_of_corpus),
             "out_of_corpus_refused": sum(1 for a in outside if a.status == "not_found"),
             "near_miss": len(near),
@@ -188,7 +192,7 @@ def choose_threshold(in_scores: Sequence[float], out_scores: Sequence[float]) ->
 def calibrate(engine: Engine) -> dict:
     """Score the calibration questions and pick the threshold. Touches no held-out question."""
     data = load_json("calibration.json")
-    texts = data["in_corpus"] + data["out_of_corpus"]
+    texts = [q["question"] for q in data["in_corpus"]] + data["out_of_corpus"]
     vectors = engine.embed_queries(texts)
     retriever = engine.retriever()
     top = [retriever.confidence(vector) for vector in vectors]
@@ -239,6 +243,7 @@ def render_summary(report: dict) -> str:
             f"- In-corpus questions answered: {a['in_corpus_answered']} of {report['questions']}. "
             f"Answers citing an expected source: {a['answers_citing_expected_source']}. "
             f"Answers containing the expected fact: {a['answers_with_expected_fact']}.",
+            f"- Citations given on those answers: {a['citations_total']}, of which {a['citations_to_other_sections']} point at a section other than the expected one.",
             f"- Out-of-corpus questions refused: {a['out_of_corpus_refused']} of {a['out_of_corpus']}. "
             f"Near-miss questions refused: {a['near_miss_refused']} of {a['near_miss']}.",
         ]

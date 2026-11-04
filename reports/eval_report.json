@@ -49,14 +49,16 @@
     "unchanged": 4
   },
   "answers": {
-    "threshold": 0.651,
+    "threshold": 0.622,
     "in_corpus_answered": 9,
-    "answers_with_expected_fact": 6,
+    "answers_with_expected_fact": 8,
     "answers_citing_expected_source": 8,
+    "citations_total": 13,
+    "citations_to_other_sections": 5,
     "out_of_corpus": 10,
-    "out_of_corpus_refused": 10,
+    "out_of_corpus_refused": 7,
     "near_miss": 5,
-    "near_miss_refused": 5
+    "near_miss_refused": 2
   },
   "per_question": [
     {
@@ -93,7 +95,7 @@
       "status": "answered",
       "confidence": 0.659,
       "cited_expected": true,
-      "has_fact": false
+      "has_fact": true
     },
     {
       "id": "q03",
@@ -219,7 +221,7 @@
       "status": "answered",
       "confidence": 0.733,
       "cited_expected": true,
-      "has_fact": false
+      "has_fact": true
     },
     {
       "id": "q10",
@@ -236,8 +238,8 @@
       },
       "status": "answered",
       "confidence": 0.705,
-      "cited_expected": false,
-      "has_fact": false
+      "cited_expected": true,
+      "has_fact": true
     },
     {
       "id": "q11",
@@ -326,8 +328,8 @@
       },
       "status": "answered",
       "confidence": 0.691,
-      "cited_expected": true,
-      "has_fact": true
+      "cited_expected": false,
+      "has_fact": false
     }
   ],
   "out_of_corpus_detail": [
@@ -383,7 +385,7 @@
       "id": "o07",
       "question": "How many weeks of unpaid sabbatical can long-serving staff take?",
       "near_miss": true,
-      "status": "not_found",
+      "status": "answered",
       "confidence": 0.65,
       "closest": "handbook/time-off.md#sick-days"
     },
@@ -399,7 +401,7 @@
       "id": "o09",
       "question": "Which Kubernetes namespace does the checkout service run in?",
       "near_miss": true,
-      "status": "not_found",
+      "status": "answered",
       "confidence": 0.635,
       "closest": "runbooks/payment-gateway-outage.md#queued-orders"
     },
@@ -407,7 +409,7 @@
       "id": "o10",
       "question": "What wattage is the bulb in the flagship lantern?",
       "near_miss": true,
-      "status": "not_found",
+      "status": "answered",
       "confidence": 0.635,
       "closest": "policies/returns-and-warranty.md#warranty-coverage"
     }

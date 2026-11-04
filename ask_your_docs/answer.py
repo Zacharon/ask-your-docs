@@ -60,23 +60,25 @@ class Answer:
         }
 
 
-def extract(question: str, ranked: list[Chunk], logits: list[float], reranker: Reranker) -> list[dict]:
+def extract(question: str, ranked: list[Chunk], reranker: Reranker) -> list[dict]:
     """Pick the sentences from the top chunks that the cross-encoder scores highest.
 
     Every sentence is copied word for word from the corpus, with its source. The
     heading is scored with the sentence because a sentence alone can lose its subject.
     """
-    keep = [(chunk, logit) for chunk, logit in zip(ranked, logits)][: config.ANSWER_CHUNKS]
-    keep = [pair for pair in keep if pair[1] >= logits[0] - config.SENTENCE_MARGIN]
-    pool = [(rank, position, chunk, sentence)
-            for rank, (chunk, _) in enumerate(keep)
-            for position, sentence in enumerate(split_sentences(chunk.body))]
+    pool = [
+        (rank, position, chunk, sentence)
+        for rank, chunk in enumerate(ranked[: config.ANSWER_CHUNKS])
+        for position, sentence in enumerate(split_sentences(chunk.body))
+    ]
     if not pool:
         return []
     scores = reranker.score(question, [f"{p[2].section}: {p[3]}" for p in pool])
     best = max(scores)
-    chosen = sorted(range(len(pool)), key=lambda i: (-scores[i], i))[: config.ANSWER_MAX_SENTENCES]
-    chosen = [i for i in chosen if scores[i] >= best - config.SENTENCE_MARGIN]
+    # The top section may always contribute. Other sections must score close to the best
+    # sentence, so that the answer is not padded with unrelated text.
+    eligible = [i for i in range(len(pool)) if pool[i][0] == 0 or scores[i] >= best - config.SENTENCE_MARGIN]
+    chosen = sorted(eligible, key=lambda i: (-scores[i], i))[: config.ANSWER_MAX_SENTENCES]
     return [
         {"text": pool[i][3], "citation": pool[i][2].citation, "section": pool[i][2].section}
         for i in sorted(chosen, key=lambda i: (pool[i][0], pool[i][1]))
@@ -101,7 +103,7 @@ def answer_question(
     if not logits or confidence < threshold:
         return Answer(status="not_found", text=NOT_FOUND, **base)
 
-    sentences = extract(question, ranked, logits, reranker)
+    sentences = extract(question, ranked, reranker)
     if not sentences:
         return Answer(status="not_found", text=NOT_FOUND, **base)
     citations = list(dict.fromkeys(s["citation"] for s in sentences))

@@ -1,4 +1,4 @@
-"""Paths and tuning constants, in one place."""
+﻿"""Paths and tuning constants, in one place."""
 
 from __future__ import annotations
 
@@ -26,12 +26,12 @@ TOP_K = 10  # Depth of the ranked lists that the eval scores.
 # Best cosine similarity below which the answer is "not found in the docs".
 # Chosen by `python -m ask_your_docs calibrate` from eval/calibration.json only.
 # tests/test_eval.py checks that this matches reports/calibration.json.
-NOT_FOUND_THRESHOLD = 0.651
+NOT_FOUND_THRESHOLD = 0.622
 
-# Extractive answer shape.
-ANSWER_CHUNKS = 2
+# Extractive answer shape: the best sentences from the top sections.
+ANSWER_CHUNKS = 3
 ANSWER_MAX_SENTENCES = 3
-SENTENCE_MARGIN = 2.0  # Keep sentences within this many logits of the best one.
+SENTENCE_MARGIN = 1.0  # Sentences from lower sections must be within this many logits of the best.
 
 
 def model_cache_dir() -> Path:

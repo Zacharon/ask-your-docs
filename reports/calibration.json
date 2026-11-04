@@ -1,96 +1,192 @@
 {
-  "chosen": 0.651,
-  "balanced_accuracy": 1.0,
+  "chosen": 0.622,
+  "balanced_accuracy": 0.781,
   "sweep": [
     {
       "threshold": 0.442,
+      "in_corpus_kept": 1.0,
+      "out_of_corpus_refused": 0.062,
+      "balanced_accuracy": 0.531
+    },
+    {
+      "threshold": 0.495,
       "in_corpus_kept": 1.0,
       "out_of_corpus_refused": 0.125,
       "balanced_accuracy": 0.562
     },
     {
-      "threshold": 0.495,
+      "threshold": 0.539,
+      "in_corpus_kept": 1.0,
+      "out_of_corpus_refused": 0.188,
+      "balanced_accuracy": 0.594
+    },
+    {
+      "threshold": 0.58,
       "in_corpus_kept": 1.0,
       "out_of_corpus_refused": 0.25,
       "balanced_accuracy": 0.625
     },
     {
-      "threshold": 0.539,
+      "threshold": 0.584,
+      "in_corpus_kept": 1.0,
+      "out_of_corpus_refused": 0.312,
+      "balanced_accuracy": 0.656
+    },
+    {
+      "threshold": 0.588,
       "in_corpus_kept": 1.0,
       "out_of_corpus_refused": 0.375,
       "balanced_accuracy": 0.688
     },
     {
-      "threshold": 0.58,
+      "threshold": 0.591,
+      "in_corpus_kept": 1.0,
+      "out_of_corpus_refused": 0.438,
+      "balanced_accuracy": 0.719
+    },
+    {
+      "threshold": 0.598,
       "in_corpus_kept": 1.0,
       "out_of_corpus_refused": 0.5,
       "balanced_accuracy": 0.75
     },
     {
-      "threshold": 0.588,
-      "in_corpus_kept": 1.0,
-      "out_of_corpus_refused": 0.625,
-      "balanced_accuracy": 0.812
+      "threshold": 0.61,
+      "in_corpus_kept": 0.938,
+      "out_of_corpus_refused": 0.5,
+      "balanced_accuracy": 0.719
     },
     {
-      "threshold": 0.619,
-      "in_corpus_kept": 1.0,
-      "out_of_corpus_refused": 0.75,
-      "balanced_accuracy": 0.875
-    },
-    {
-      "threshold": 0.648,
-      "in_corpus_kept": 1.0,
-      "out_of_corpus_refused": 0.875,
-      "balanced_accuracy": 0.938
-    },
-    {
-      "threshold": 0.651,
-      "in_corpus_kept": 1.0,
-      "out_of_corpus_refused": 1.0,
-      "balanced_accuracy": 1.0
-    },
-    {
-      "threshold": 0.672,
-      "in_corpus_kept": 0.875,
-      "out_of_corpus_refused": 1.0,
-      "balanced_accuracy": 0.938
-    },
-    {
-      "threshold": 0.698,
-      "in_corpus_kept": 0.75,
-      "out_of_corpus_refused": 1.0,
-      "balanced_accuracy": 0.875
-    },
-    {
-      "threshold": 0.709,
-      "in_corpus_kept": 0.625,
-      "out_of_corpus_refused": 1.0,
-      "balanced_accuracy": 0.812
-    },
-    {
-      "threshold": 0.719,
-      "in_corpus_kept": 0.5,
-      "out_of_corpus_refused": 1.0,
+      "threshold": 0.618,
+      "in_corpus_kept": 0.938,
+      "out_of_corpus_refused": 0.562,
       "balanced_accuracy": 0.75
     },
     {
-      "threshold": 0.754,
-      "in_corpus_kept": 0.375,
-      "out_of_corpus_refused": 1.0,
+      "threshold": 0.622,
+      "in_corpus_kept": 0.938,
+      "out_of_corpus_refused": 0.625,
+      "balanced_accuracy": 0.781
+    },
+    {
+      "threshold": 0.623,
+      "in_corpus_kept": 0.875,
+      "out_of_corpus_refused": 0.625,
+      "balanced_accuracy": 0.75
+    },
+    {
+      "threshold": 0.625,
+      "in_corpus_kept": 0.812,
+      "out_of_corpus_refused": 0.625,
+      "balanced_accuracy": 0.719
+    },
+    {
+      "threshold": 0.631,
+      "in_corpus_kept": 0.75,
+      "out_of_corpus_refused": 0.625,
       "balanced_accuracy": 0.688
     },
     {
-      "threshold": 0.786,
-      "in_corpus_kept": 0.25,
-      "out_of_corpus_refused": 1.0,
+      "threshold": 0.636,
+      "in_corpus_kept": 0.688,
+      "out_of_corpus_refused": 0.625,
+      "balanced_accuracy": 0.656
+    },
+    {
+      "threshold": 0.638,
+      "in_corpus_kept": 0.625,
+      "out_of_corpus_refused": 0.625,
       "balanced_accuracy": 0.625
     },
     {
-      "threshold": 0.824,
+      "threshold": 0.642,
+      "in_corpus_kept": 0.625,
+      "out_of_corpus_refused": 0.688,
+      "balanced_accuracy": 0.656
+    },
+    {
+      "threshold": 0.648,
+      "in_corpus_kept": 0.625,
+      "out_of_corpus_refused": 0.75,
+      "balanced_accuracy": 0.688
+    },
+    {
+      "threshold": 0.651,
+      "in_corpus_kept": 0.625,
+      "out_of_corpus_refused": 0.812,
+      "balanced_accuracy": 0.719
+    },
+    {
+      "threshold": 0.653,
+      "in_corpus_kept": 0.562,
+      "out_of_corpus_refused": 0.812,
+      "balanced_accuracy": 0.688
+    },
+    {
+      "threshold": 0.672,
+      "in_corpus_kept": 0.5,
+      "out_of_corpus_refused": 0.812,
+      "balanced_accuracy": 0.656
+    },
+    {
+      "threshold": 0.691,
+      "in_corpus_kept": 0.438,
+      "out_of_corpus_refused": 0.812,
+      "balanced_accuracy": 0.625
+    },
+    {
+      "threshold": 0.698,
+      "in_corpus_kept": 0.438,
+      "out_of_corpus_refused": 0.875,
+      "balanced_accuracy": 0.656
+    },
+    {
+      "threshold": 0.704,
+      "in_corpus_kept": 0.375,
+      "out_of_corpus_refused": 0.875,
+      "balanced_accuracy": 0.625
+    },
+    {
+      "threshold": 0.709,
+      "in_corpus_kept": 0.312,
+      "out_of_corpus_refused": 0.875,
+      "balanced_accuracy": 0.594
+    },
+    {
+      "threshold": 0.719,
+      "in_corpus_kept": 0.25,
+      "out_of_corpus_refused": 0.875,
+      "balanced_accuracy": 0.562
+    },
+    {
+      "threshold": 0.737,
+      "in_corpus_kept": 0.188,
+      "out_of_corpus_refused": 0.875,
+      "balanced_accuracy": 0.531
+    },
+    {
+      "threshold": 0.752,
+      "in_corpus_kept": 0.188,
+      "out_of_corpus_refused": 0.938,
+      "balanced_accuracy": 0.562
+    },
+    {
+      "threshold": 0.769,
+      "in_corpus_kept": 0.188,
+      "out_of_corpus_refused": 1.0,
+      "balanced_accuracy": 0.594
+    },
+    {
+      "threshold": 0.786,
       "in_corpus_kept": 0.125,
       "out_of_corpus_refused": 1.0,
       "balanced_accuracy": 0.562
+    },
+    {
+      "threshold": 0.824,
+      "in_corpus_kept": 0.062,
+      "out_of_corpus_refused": 1.0,
+      "balanced_accuracy": 0.531
     }
   ],
   "signal": "best cosine similarity",
@@ -103,7 +199,15 @@
     0.714,
     0.691,
     0.859,
-    0.789
+    0.789,
+    0.704,
+    0.623,
+    0.638,
+    0.653,
+    0.634,
+    0.627,
+    0.604,
+    0.624
   ],
   "out_of_corpus_scores": [
     0.395,
@@ -113,6 +217,14 @@
     0.575,
     0.646,
     0.584,
-    0.649
+    0.649,
+    0.592,
+    0.615,
+    0.754,
+    0.621,
+    0.692,
+    0.75,
+    0.638,
+    0.585
   ]
 }

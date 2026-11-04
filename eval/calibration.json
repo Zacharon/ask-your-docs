@@ -1,14 +1,22 @@
 {
-  "_comment": "SYNTHETIC. Used only to choose the not-found threshold. Kept apart from questions.json and abstain_test.json so those remain held out.",
+  "_comment": "SYNTHETIC. Development set: used to choose the not-found rule and threshold and to tune answer extraction. Kept apart from questions.json and abstain_test.json. The first 8 in-corpus and 8 out-of-corpus entries were the original set; the rest were added after the first eval run showed the original set was too small and too easy (see DIRECTION.md).",
   "in_corpus": [
-    "Roughly how many days can I be off sick before someone wants a note from a doctor?",
-    "When does a new starter get to work partly from home?",
-    "What share of my health premium does the employer cover?",
-    "How far ahead does a flagged certificate first warn us it is about to run out?",
-    "Do I need three price offers for a twenty thousand dollar supplier deal?",
-    "How often must we tell people what is going on while the shop is completely down?",
-    "How long do we hold on to nightly snapshots of the database?",
-    "What is the price for fixing an old lantern that is no longer under guarantee?"
+    {"question": "Roughly how many days can I be off sick before someone wants a note from a doctor?", "expected": ["handbook/time-off.md#sick-days"], "answer_contains": "5 or more"},
+    {"question": "When does a new starter get to work partly from home?", "expected": ["handbook/remote-work.md#eligibility"], "answer_contains": "90 days"},
+    {"question": "What share of my health premium does the employer cover?", "expected": ["handbook/benefits.md#health-plan"], "answer_contains": "85 percent"},
+    {"question": "How far ahead does a flagged certificate first warn us it is about to run out?", "expected": ["runbooks/tls-certificate-rotation.md#expiry-alerts"], "answer_contains": "30 days"},
+    {"question": "Do I need three price offers for a twenty thousand dollar supplier deal?", "expected": ["policies/vendor-procurement.md#spending-thresholds"], "answer_contains": "three competing quotes"},
+    {"question": "How often must we tell people what is going on while the shop is completely down?", "expected": ["policies/incident-severity.md#sev1"], "answer_contains": "every 30 minutes"},
+    {"question": "How long do we hold on to nightly snapshots of the database?", "expected": ["policies/data-retention.md#backups"], "answer_contains": "35 days"},
+    {"question": "What is the price for fixing an old lantern that is no longer under guarantee?", "expected": ["policies/returns-and-warranty.md#repairs"], "answer_contains": "35 dollars"},
+    {"question": "My kid is due in spring. How long can I stay home and still get my whole salary?", "expected": ["handbook/time-off.md#parental-leave"], "answer_contains": "18 weeks"},
+    {"question": "I got a speeding ticket while driving to a client. Will the firm cover it?", "expected": ["policies/expenses.md#non-reimbursable-items"], "answer_contains": "traffic fines"},
+    {"question": "Someone wants to stick a thumb drive in their machine to update warehouse gear. What do we do?", "expected": ["policies/acceptable-use.md#removable-media"], "answer_contains": "encrypted drive"},
+    {"question": "A colleague quit this morning. When do their logins stop working?", "expected": ["policies/access-control.md#leavers"], "answer_contains": "4 hours"},
+    {"question": "I think my boss is treating me unfairly and I do not want my name attached when I complain.", "expected": ["handbook/code-of-conduct.md#raising-a-concern"], "answer_contains": "anonymous ethics line"},
+    {"question": "An alert woke me up at 3am. Do I get anything back for those lost hours?", "expected": ["runbooks/on-call.md#compensation"], "answer_contains": "time in lieu"},
+    {"question": "Is it OK to release new code to the live shop during Black Friday week?", "expected": ["runbooks/deploy-rollback.md#deploy-freeze"], "answer_contains": "first Monday"},
+    {"question": "The courier crushed the box and the lantern inside is smashed. What does the buyer have to do?", "expected": ["policies/returns-and-warranty.md#damaged-in-transit"], "answer_contains": "photo"}
   ],
   "out_of_corpus": [
     "What is the tallest mountain in South America?",
@@ -18,6 +26,14 @@
     "Is there a free lunch or canteen at the head office?",
     "How much life insurance does the company provide?",
     "What programming language is the store checkout written in?",
-    "How big is the battery in the camping lantern, in milliamp hours?"
+    "How big is the battery in the camping lantern, in milliamp hours?",
+    "Can I bring my dog to the office on Fridays?",
+    "What is the annual bonus percentage for managers?",
+    "How many vacation days do contractors get?",
+    "Which cloud provider hosts the orders database?",
+    "What is the dress code in the warehouse?",
+    "How long does a fully charged lantern stay lit?",
+    "Is there a referral bonus for recommending a new hire?",
+    "What is the minimum age to operate a forklift?"
   ]
 }

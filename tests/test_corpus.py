@@ -87,9 +87,17 @@ def test_questions_are_paraphrased_no_four_word_run_copied_from_the_source():
             assert run not in body, f"{q['id']} copies '{run}'"
 
 
+def test_development_questions_have_real_sources_and_facts():
+    calibration = json.loads((ROOT / "eval" / "calibration.json").read_text(encoding="utf-8"))
+    by_citation = {c.citation: c for c in corpus()}
+    for q in calibration["in_corpus"]:
+        body = " ".join(by_citation[s].body for s in q["expected"]).lower()
+        assert q["answer_contains"].lower() in body, q["question"]
+
+
 def test_calibration_and_test_questions_do_not_overlap():
     calibration = json.loads((ROOT / "eval" / "calibration.json").read_text(encoding="utf-8"))
     abstain = json.loads((ROOT / "eval" / "abstain_test.json").read_text(encoding="utf-8"))
-    dev = set(calibration["in_corpus"]) | set(calibration["out_of_corpus"])
+    dev = {q["question"] for q in calibration["in_corpus"]} | set(calibration["out_of_corpus"])
     held_out = {q["question"] for q in load_questions()} | {q["question"] for q in abstain["questions"]}
     assert not dev & held_out

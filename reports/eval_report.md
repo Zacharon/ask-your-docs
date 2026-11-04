@@ -15,9 +15,10 @@ Models: `BAAI/bge-small-en-v1.5` and `Xenova/ms-marco-MiniLM-L-6-v2`.
 
 - 95% Wilson interval on the hybrid+rerank hit@3: 0.621 to 0.963.
 - Rerank against plain hybrid, per question: 10 improved, 1 worsened, 4 unchanged.
-- Not-found threshold: 0.651 (best cosine similarity, picked on the separate calibration set).
-- In-corpus questions answered: 9 of 15. Answers citing an expected source: 8. Answers containing the expected fact: 6.
-- Out-of-corpus questions refused: 10 of 10. Near-miss questions refused: 5 of 5.
+- Not-found threshold: 0.622 (best cosine similarity, picked on the separate calibration set).
+- In-corpus questions answered: 9 of 15. Answers citing an expected source: 8. Answers containing the expected fact: 8.
+- Citations given on those answers: 13, of which 5 point at a section other than the expected one.
+- Out-of-corpus questions refused: 7 of 10. Near-miss questions refused: 2 of 5.
 
 ## Rank of the first expected section, per question
 
@@ -26,20 +27,20 @@ Models: `BAAI/bge-small-en-v1.5` and `Xenova/ms-marco-MiniLM-L-6-v2`.
 | id | question | bm25 | embeddings | hybrid | rerank | answer | cites source | has fact |
 |---|---|---:|---:|---:|---:|---|---|---|
 | q01 | How long do I have to send a lantern back if I change my mind? | - | 1 | 4 | 1 | answered (0.805) | yes | yes |
-| q02 | What happens to holiday days I did not manage to take before New Year? | 3 | 1 | 2 | 1 | answered (0.659) | yes | no |
+| q02 | What happens to holiday days I did not manage to take before New Year? | 3 | 1 | 2 | 1 | answered (0.659) | yes | yes |
 | q03* | My work computer got pinched on the train. Who do I tell, and how fast? | 9 | 2 | 1 | 1 | not_found (0.587) | no | no |
 | q04 | Can I spend the night in a pricier place than usual on a work trip, and how much is too much? | - | 1 | - | 1 | answered (0.676) | yes | yes |
 | q05 | What is the most a line manager can sign off on my reimbursement by themselves? | - | 4 | - | 5 | not_found (0.616) | no | no |
 | q06 | The main orders server died. How far behind can a standby copy be before I need someone's permission to make it the new main one? | 2 | 5 | 2 | 1 | answered (0.69) | yes | yes |
 | q07 | How much extra do I get for carrying the pager for a week? | - | 1 | 1 | 1 | answered (0.672) | yes | yes |
 | q08* | Sales shot up after the latest release and then people started failing to buy things. At what point do we just go back to the old version? | 5 | 7 | 4 | - | not_found (0.61) | no | no |
-| q09 | A customer wants everything you hold about them wiped. What is our deadline? | 1 | 1 | 1 | 1 | answered (0.733) | yes | no |
-| q10 | The handhelds on the warehouse floor have been dead for half an hour. How do pickers keep working? | 3 | 2 | 3 | 3 | answered (0.705) | no | no |
+| q09 | A customer wants everything you hold about them wiped. What is our deadline? | 1 | 1 | 1 | 1 | answered (0.733) | yes | yes |
+| q10 | The handhelds on the warehouse floor have been dead for half an hour. How do pickers keep working? | 3 | 2 | 3 | 3 | answered (0.705) | yes | yes |
 | q11 | A supplier offered me a bottle of wine worth about eighty bucks. Am I allowed to keep it? | 3 | 2 | 2 | 1 | not_found (0.622) | no | no |
 | q12* | Is it fine to drop a client's details into ChatGPT to help me write a reply? | - | 3 | 6 | 1 | not_found (0.613) | no | no |
 | q13* | Neither card company is taking payments right now. Can shoppers still place orders, and for how long? | 3 | 1 | 2 | 1 | answered (0.72) | yes | yes |
 | q14* | Which month is my only shot at moving up a level this year? | - | 1 | 3 | 1 | not_found (0.62) | no | no |
-| q15* | We think someone got hold of the secret behind our HTTPS setup. How quickly must it be replaced? | - | 1 | 8 | 2 | answered (0.691) | yes | yes |
+| q15* | We think someone got hold of the secret behind our HTTPS setup. How quickly must it be replaced? | - | 1 | 8 | 2 | answered (0.691) | no | no |
 
 ## Out-of-corpus questions
 
@@ -51,7 +52,7 @@ Models: `BAAI/bge-small-en-v1.5` and `Xenova/ms-marco-MiniLM-L-6-v2`.
 | o04 | What is the boiling point of ethanol? | no | not_found | 0.463 | handbook/code-of-conduct.md#consequences |
 | o05 | Write me a Python function that reverses a linked list. | no | not_found | 0.525 | runbooks/deploy-rollback.md#database-migrations |
 | o06 | Does the medical plan pay for braces and other dental work? | yes | not_found | 0.62 | handbook/benefits.md#health-plan |
-| o07 | How many weeks of unpaid sabbatical can long-serving staff take? | yes | not_found | 0.65 | handbook/time-off.md#sick-days |
+| o07 | How many weeks of unpaid sabbatical can long-serving staff take? | yes | answered | 0.65 | handbook/time-off.md#sick-days |
 | o08 | What is the company's stock option vesting schedule? | yes | not_found | 0.602 | policies/vendor-procurement.md#security-review |
-| o09 | Which Kubernetes namespace does the checkout service run in? | yes | not_found | 0.635 | runbooks/payment-gateway-outage.md#queued-orders |
-| o10 | What wattage is the bulb in the flagship lantern? | yes | not_found | 0.635 | policies/returns-and-warranty.md#warranty-coverage |
+| o09 | Which Kubernetes namespace does the checkout service run in? | yes | answered | 0.635 | runbooks/payment-gateway-outage.md#queued-orders |
+| o10 | What wattage is the bulb in the flagship lantern? | yes | answered | 0.635 | policies/returns-and-warranty.md#warranty-coverage |
