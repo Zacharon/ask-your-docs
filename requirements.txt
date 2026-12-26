@@ -1,2 +1,6 @@
 fastembed==0.9.1
 numpy>=2.0,<3
+# Security floors for transitive dependencies (osv-scanner, 2026-12-14)
+anyio>=4.14.2
+certifi>=2026.10.18
+idna>=3.15
